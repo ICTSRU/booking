@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.3 — 2026-12-31
+- Automatic sign-in with the university account in the browser; "Stop" switches it off.
+- Guide video in Arabic and English (help.html).
+
 ## v1.2 — 2026-12-31
 - The platform link is written directly in index.html; config.js removed.
 

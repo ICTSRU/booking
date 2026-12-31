@@ -16,9 +16,11 @@
   }
   $('lang').onclick = function () { lang = lang === 'en' ? 'ar' : 'en'; set('lang', lang); draw(); }; draw();
   if (!ready) { $('go').hidden = $('how').hidden = $('other').hidden = true; $('soon').hidden = false; return; }
-  $('go').onclick = function () { clearTimeout(timer); set('in', '1'); };
-  if (get('in') === '1' && qs.get('stay') !== '1') {   // after the first time, continue without another click
-    $('auto').hidden = false; timer = setTimeout(function () { location.replace(target()); }, 2000);
-    $('stop').onclick = function () { clearTimeout(timer); $('auto').hidden = true; set('in', null); };
+  $('go').onclick = function () { clearTimeout(timer); set('auto', null); };
+  // Automatic sign-in: Google recognises the university account already signed in to this browser. "Stop" switches it off here until the next manual sign-in.
+  if (get('auto') !== '0' && qs.get('stay') !== '1') {
+    $('auto').hidden = false; timer = setTimeout(function () { location.replace(target()); }, 1500);
+    $('stop').onclick = function () { clearTimeout(timer); $('auto').hidden = true; set('auto', '0'); };
+    $('other').addEventListener('click', function () { clearTimeout(timer); });
   }
 })();
