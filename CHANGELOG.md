@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v1.4 — 2026-12-31
+- Door QR codes: ?room=2224 opens that room in the platform after sign-in.
+
 ## v1.3 — 2026-12-31
 - Automatic sign-in with the university account in the browser; "Stop" switches it off.
 - Guide video in Arabic and English (help.html).
