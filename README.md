@@ -1,4 +1,4 @@
-# منصة حجز القاعات — SRU Room Booking (sign-in page) · v1.0
+# منصة حجز القاعات — SRU Room Booking (sign-in page) · v1.1
 
 Public sign-in page only. It holds no data, no names and no code of the platform; it sends @sr.edu.sa users to the platform on Google Apps Script.
 
