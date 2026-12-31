@@ -3,7 +3,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); }, qs = new URLSearchParams(location.search), timer = 0;
   var get = function (k) { try { return localStorage.getItem('bk-' + k); } catch (e) { return null; } }, set = function (k, v) { try { v === null ? localStorage.removeItem('bk-' + k) : localStorage.setItem('bk-' + k, v); } catch (e) { } };
-  var lang = get('lang') === 'en' ? 'en' : 'ar', url = String(window.BOOKING_URL || '').trim();
+  var lang = get('lang') === 'en' ? 'en' : 'ar', url = String($('go').getAttribute('href') || '').trim();   // the link written in index.html
   // Only a published Google Apps Script app is accepted as the destination
   var ready = /^https:\/\/script\.google\.com\/(a\/macros\/sr\.edu\.sa|macros)\/s\/[\w-]{20,}\/exec$/.test(url);
   url = url.replace('.com/macros/s/', '.com/a/macros/sr.edu.sa/s/');   // forces the university account when several are signed in
